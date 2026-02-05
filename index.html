@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Food & Health Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍽️ Health Tracker</h1>
+            <p>Food • Insulin • Activity • Glucose</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="food">Food</button>
+            <button class="tab-btn" data-tab="insulin">Insulin</button>
+            <button class="tab-btn" data-tab="activity">Activity</button>
+            <button class="tab-btn" data-tab="glucose">Glucose</button>
+        </nav>
+
+        <!-- Food Tab -->
+        <div class="tab-content active" id="food">
+            <form id="food-form">
+                <input type="text" id="meal-name" placeholder="Meal name" required>
+                <input type="number" id="calories" placeholder="Calories" step="0.1">
+                <input type="number" id="carbs" placeholder="Carbs (g)" step="0.1">
+                <input type="number" id="protein" placeholder="Protein (g)" step="0.1">
+                <input type="number" id="fat" placeholder="Fat (g)" step="0.1">
+                <input type="time" id="meal-time" required>
+                <button type="submit">Add Meal</button>
+            </form>
+            <div id="food-list" class="entry-list"></div>
+        </div>
+
+        <!-- Insulin Tab -->
+        <div class="tab-content" id="insulin">
+            <form id="insulin-form">
+                <select id="insulin-type" required>
+                    <option value="">Select insulin type</option>
+                    <option value="rapid">Rapid-acting</option>
+                    <option value="short">Short-acting</option>
+                    <option value="intermediate">Intermediate</option>
+                    <option value="long">Long-acting</option>
+                </select>
+                <input type="number" id="insulin-dose" placeholder="Dose (units)" step="0.1" required>
+                <input type="time" id="insulin-time" required>
+                <button type="submit">Log Insulin</button>
+            </form>
+            <div id="insulin-list" class="entry-list"></div>
+        </div>
+
+        <!-- Activity Tab -->
+        <div class="tab-content" id="activity">
+            <form id="activity-form">
+                <input type="text" id="activity-name" placeholder="Activity type" required>
+                <input type="number" id="duration" placeholder="Duration (minutes)" required>
+                <select id="intensity">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+                <input type="time" id="activity-time" required>
+                <button type="submit">Log Activity</button>
+            </form>
+            <div id="activity-list" class="entry-list"></div>
+        </div>
+
+        <!-- Glucose Tab -->
+        <div class="tab-content" id="glucose">
+            <form id="glucose-form">
+                <input type="number" id="glucose-value" placeholder="Glucose level (mg/dL)" required>
+                <select id="glucose-type">
+                    <option value="fasting">Fasting</option>
+                    <option value="before-meal">Before meal</option>
+                    <option value="after-meal">After meal</option>
+                    <option value="random">Random</option>
+                </select>
+                <input type="time" id="glucose-time" required>
+                <button type="submit">Log Glucose</button>
+            </form>
+            <div id="glucose-list" class="entry-list"></div>
+        </div>
+
+        <div class="summary">
+            <h3>Daily Summary</h3>
+            <div id="daily-stats"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
